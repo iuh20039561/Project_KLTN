@@ -13,8 +13,9 @@ include('../middleware/adminMiddleware.php');
             <div class="card">
                 <div class="card-header bg-primary">
                     <h4 class="text-white fs-3">Đơn hàng đã hoàn thành
-                        <a href="orders.php" class="btn btn-warning float-end"><i class="fa fa-reply"></i> Trở
-                            về</a>
+                    <a href="javascript:history.back()" class="btn btn-warning float-end">
+                                <i class="fa fa-reply"></i> Trở về
+                            </a>
                     </h4>
                 </div>
                 <div class="card-body">

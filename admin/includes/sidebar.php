@@ -12,7 +12,7 @@ $page = substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], "/") + 
       aria-hidden="true" id="iconSidenav"></i>
     <a class="navbar-brand m-0" href="#" target="">
       <!-- <img src="../assets/img/logo-ct.png" class="navbar-brand-img h-100" alt="main_logo"> -->
-      <span class="ms-1 font-weight-bold text-white">THOITRANGVIET Dashboard </span>
+      <span class="ms-1 font-weight-bold text-white">T-SHIOE SHOP Dashboard</span>
     </a>
   </div>
   <hr class="horizontal light mt-0 mb-2">
@@ -50,7 +50,7 @@ $page = substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], "/") + 
           <div class="text-white text-center me-2 d-flex align-items-center justify-content-center">
             <i class="material-icons opacity-10">featured_play_list</i>
           </div>
-          <span class="nav-link-text ms-1">Phân loại </span>
+          <span class="nav-link-text ms-1">Thương hiệu </span>
         </a>
       </li>
       <!-- <li class="nav-item">
@@ -88,17 +88,31 @@ $page = substr($_SERVER['SCRIPT_NAME'], strrpos($_SERVER['SCRIPT_NAME'], "/") + 
         </a>
       </li>
       <li class="nav-item">
+        <a class="nav-link text-white  <?= $page == "voucher.php" ? 'active bg-gradient-primary' : ''; ?>" href="voucher.php">
+          <div class="text-white text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-icons opacity-10">card_giftcard</i>
+          </div>
+          <span class="nav-link-text ms-1">Voucher</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link text-white  <?= $page == "sales-report.php" ? 'active bg-gradient-primary' : ''; ?>"
           href="sales-report.php">
           <div class="text-white text-center me-2 d-flex align-items-center justify-content-center">
             <i class="material-icons opacity-10">insert_chart_outlined</i>
           </div>
-          <span class="nav-link-text ms-1">Báo cáo bán hàng</span>
+          <span class="nav-link-text ms-1">Lịch sử trạng thái đơn hàng</span>
         </a>
       </li>
-
-     
-        <li class="nav-item"  <?php if (isset($_SESSION['type']) && $_SESSION['type'] == 2 && $page != "user-account.php") echo 'style="display: none;"'; ?> >
+      <li class="nav-item">
+        <a class="nav-link text-white <?= $page == "predict.php" ? 'active bg-gradient-primary' : ''; ?>" href="predict.php">
+          <div class="text-white text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-icons opacity-10">trending_up</i>
+          </div>
+          <span class="nav-link-text ms-1">Dự đoán</span>
+        </a>
+      </li>
+      <li class="nav-item"  <?php if (isset($_SESSION['type']) && $_SESSION['type'] == 2 && $page != "user-account.php") echo 'style="display: none;"'; ?> >
           <a class="nav-link text-white  <?= $page == "user-account.php" ? 'active bg-gradient-primary' : ''; ?>"
             href="user-account.php">
             <div class="text-white text-center me-2 d-flex align-items-center justify-content-center">

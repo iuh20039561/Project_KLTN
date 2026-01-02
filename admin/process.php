@@ -3,6 +3,23 @@ session_start();
 include('config/dbcon.php');
 include('../function/myfunctions.php');
 
+if (isset($_POST['delete_product_btn'])) {
+    $product_id = mysqli_real_escape_string($con, $_POST['product_id']);
+
+    // Xóa các bản ghi trong bảng carts liên quan đến sản phẩm
+    $delete_carts_query = "DELETE FROM carts WHERE prod_id = '$product_id'";
+    mysqli_query($con, $delete_carts_query);
+
+    // Sau đó xóa sản phẩm
+    $delete_query = "DELETE FROM product WHERE id = '$product_id'";
+    $delete_query_run = mysqli_query($con, $delete_query);
+
+    if ($delete_query_run) {
+        redirect("product.php", "Xóa sản phẩm thành công!");
+    } else {
+        redirect("product.php", "Xóa sản phẩm thất bại!");
+    }
+}
 if (isset($_POST['add_shipping_btn'])) {
     $name_ship = $_POST['name_ship'];
     $price = $_POST['price'];
@@ -67,6 +84,35 @@ if (isset($_POST['edit_ship_btn'])) {
     }
 
 }
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Kiểm tra xem tất cả các trường cần thiết có tồn tại không
+    if (isset($_POST['code'], $_POST['discount_percentage'], $_POST['discount_amount'], $_POST['max_discount'], $_POST['min_order_value'], $_POST['start_date'], $_POST['end_date'], $_POST['category_id'], $_POST['usage_limit'])) {
+        $code = $_POST['code'];
+        $discount_percentage = $_POST['discount_percentage'];
+        $discount_amount = $_POST['discount_amount'];
+        $max_discount = $_POST['max_discount'];
+        $min_order_value = $_POST['min_order_value'];
+        $start_date = $_POST['start_date'];
+        $end_date = $_POST['end_date'];
+        $category_id = $_POST['category_id'];
+        $usage_limit = $_POST['usage_limit'];
+
+        // Thêm vào cơ sở dữ liệu
+        $voucher_query = "INSERT INTO voucher (code, discount_percentage, discount_amount, max_discount, min_order_value, start_date, end_date, category_id, usage_limit) 
+                          VALUES ('$code', '$discount_percentage', '$discount_amount', '$max_discount', '$min_order_value', '$start_date', '$end_date', '$category_id', '$usage_limit')";
+        $voucher_query_run = mysqli_query($con, $voucher_query);
+
+        if ($voucher_query_run) {
+            redirect("voucher.php", "Tạo voucher thành công!");
+        } else {
+            redirect("voucher.php", "Tạo voucher thất bại!");
+        }
+    } else {
+        redirect("voucher.php", "Vui lòng điền đầy đủ thông tin.");
+    }
+}
+
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Lấy giá trị tuần từ biểu mẫu
@@ -102,6 +148,7 @@ function generateChart($week) {
         // Truyền dữ liệu về JavaScript
         echo json_encode($data);
 }
+
 
 
 ?>

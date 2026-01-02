@@ -2,7 +2,7 @@
     $host ="localhost";
     $username ="root";
     $password ="";
-    $database ="bannoithat_db";
+    $database ="ban";
 
     // tạo connect với database
     $con = mysqli_connect($host,$username,$password,$database);

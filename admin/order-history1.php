@@ -13,8 +13,9 @@ include('../middleware/adminMiddleware.php');
             <div class="card">
                 <div class="card-header bg-primary">
                     <h4 class="text-white fs-3">Đơn hàng đã hủy
-                        <a href="orders.php" class="btn btn-warning float-end"><i class="fa fa-reply"></i> Trở
-                            về</a>
+                    <a href="javascript:history.back()" class="btn btn-warning float-end">
+                                <i class="fa fa-reply"></i> Trở về
+                            </a>
                     </h4>
                 </div>
                 <div class="card-body">
@@ -54,7 +55,7 @@ include('../middleware/adminMiddleware.php');
                                             <?= date('H:i - d/m/Y', strtotime($item['created_at'])) ?>
                                         </td>
                                         <td>
-                                            <a href="view-orders.php?t=<?= $item['tracking_no'] ?>" class="btn btn-primary">Xem
+                                            <a href="view-orders1.php?t=<?= $item['tracking_no'] ?>" class="btn btn-primary">Xem
                                                 chi tiết</a>
                                         </td>
                                     </tr>

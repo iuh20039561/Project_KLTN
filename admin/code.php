@@ -377,6 +377,67 @@ else if (isset($_POST['update_order_btn'])) {
     header('Location: ../index.php');
 }
 
+if (isset($_POST['edit_voucher_btn'])) {
+    $voucher_id = $_POST['voucher_id'];
+    $code = $_POST['code'];
+    $discount_percentage = $_POST['discount_percentage'];
+    $discount_amount = $_POST['discount_amount'];
+    $max_discount = $_POST['max_discount'];
+    $min_order_value = $_POST['min_order_value'];
+    $category_id = $_POST['category_id'];
+    $start_date = $_POST['start_date'];
+    $end_date = $_POST['end_date'];
+    $usage_limit = $_POST['usage_limit']; // Lấy số lần dùng
 
+    $query = "UPDATE voucher SET 
+                code = '$code', 
+                discount_percentage = '$discount_percentage', 
+                discount_amount = '$discount_amount', 
+                max_discount = '$max_discount', 
+                min_order_value = '$min_order_value', 
+                category_id = '$category_id', 
+                start_date = '$start_date', 
+                end_date = '$end_date', 
+                usage_limit = '$usage_limit' 
+              WHERE id = '$voucher_id'";
+              
+    $query_run = mysqli_query($con, $query);
+
+    if ($query_run) {
+        $_SESSION['message'] = "Voucher đã được cập nhật thành công!";
+        header("Location: voucher.php");
+        exit(0);    
+    } else {
+        $_SESSION['message'] = "Đã xảy ra lỗi. Vui lòng thử lại!";
+        header("Location: voucher.php");
+        exit(0);
+    }
+}
+
+
+if (isset($_POST['delete_voucher'])) {
+    $voucher_id = $_POST['voucher_id'];
+
+    // Kiểm tra voucher có tồn tại không
+    $check_query = "SELECT * FROM voucher WHERE id = '$voucher_id'";
+    $check_run = mysqli_query($con, $check_query);
+
+    if (mysqli_num_rows($check_run) > 0) {
+        // Xóa voucher
+        $delete_query = "DELETE FROM voucher WHERE id = '$voucher_id'";
+        $delete_run = mysqli_query($con, $delete_query);
+
+        if ($delete_run) {
+            $_SESSION['message'] = "Voucher đã được xóa thành công!";
+        } else {
+            $_SESSION['message'] = "Lỗi khi xóa voucher. Vui lòng thử lại!";
+        }
+    } else {
+        $_SESSION['message'] = "Voucher không tồn tại!";
+    }
+
+    header("Location: voucher.php");
+    exit(0);
+}
 
 ?>

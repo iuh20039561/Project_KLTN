@@ -1,0 +1,360 @@
+    /* Đảm bảo sidebar không tràn qua header và footer */
+    .sidebar {
+        position: sticky;
+        top: 200px;
+        z-index: 10;
+        background-color: #fff;
+        padding: 15px;
+        margin-left: -10px; /* Lùi sát thêm về bên trái */
+        box-shadow: none; /* Loại bỏ hiệu ứng đổ bóng */
+        border: none; /* Loại bỏ khung viền */
+    }s
+
+    .sidebar ul {
+        list-style-type: none;
+        padding-left: 0; /* Đảm bảo danh sách sát trái */
+        margin: 0;
+    }
+
+    .sidebar ul li {
+        margin: 10px 0;
+    }
+
+    .sidebar ul li a {
+        text-decoration: none;
+        color: #333;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        transition: all 0.3s ease;
+        font-weight: bold;
+    }
+
+    .sidebar ul li a:hover {
+        background-color: #007bff;
+        color: #fff;
+        transform: scale(1.05);
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-image {
+        width: 30px;
+        height: auto;
+        margin-right: 10px;
+    }
+
+    .content {
+        margin-left: 0; /* Không cần margin nếu dùng Bootstrap */
+        padding: 15px;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+    }
+    body, .card-title, .btn-primary, .section-title, .sidebar ul li a {
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+    .owl-carousel .item {
+        width: 100%;
+        margin-right: 0;
+        padding: 0 5px;
+    }
+
+    /* Chatbot Button */
+.chatbot-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.chatbot-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Chatbot Popup */
+.chatbot-popup {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    max-height: 400px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* Chatbot Header */
+.chatbot-header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Chatbot Body */
+.chatbot-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* Chatbot Footer */
+.chatbot-footer {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #ddd;
+}
+
+.chatbot-footer input {
+    flex: 1;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+.chatbot-footer button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.chatbot-footer button:hover {
+    background-color: #0056b3;
+}
+
+    .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: white;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+        height: 150px; /* Giảm chiều cao ảnh */
+    }
+
+    .card-body {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; /* Ensures button is at the bottom */
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 10px 0 5px;
+        color: #333;
+    }
+
+    .card-price {
+        font-size: 1rem;
+        color: #28a745;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .col-custom {
+        flex: 0 0 20%; /* Giảm kích thước mỗi cột xuống 5 cột trên màn hình lớn */
+        max-width: 20%;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .col-custom {
+            flex: 0 0 50%; /* Vẫn giữ 2 cột trên màn hình nhỏ */
+            max-width: 50%;
+        }
+        .sidebar {
+            margin-bottom: 20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            position: static; /* Trở về vị trí bình thường trên màn hình nhỏ */
+            margin-bottom: 20px; /* Tạo khoảng cách giữa sidebar và nội dung */
+        }
+    }
+
+    /* Underline */
+    .underline {
+        display: block;
+        width: 50px;
+        height: 2px;
+        background: #dc3545;
+        margin: 10px auto;
+    }
+
+    /* Section styles */
+    .section-title {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* Animated title styles */
+    .animated-title {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #dc3545;
+        display: inline-block;
+    }
+
+
+/* Chatbot container styling */
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    height: 400px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    transition: all 0.3s ease-in-out;
+}
+
+.chatbot-container.collapsed {
+    height: 60px;  /* Collapse height when hidden */
+}
+
+.chatbot-header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    font-weight: bold;
+}
+
+.chatbot-header:hover {
+    background-color: #0056b3;
+}
+
+.chatbot-messages {
+    flex-grow: 1;
+    padding: 10px;
+    overflow-y: auto;
+    border-bottom: 2px solid #f1f1f1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-message, .chatbot-message {
+    background-color: #f1f1f1;
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 80%;
+    margin: 5px 0;
+}
+
+.user-message {
+    align-self: flex-end;
+    background-color: #007bff;
+    color: white;
+}
+
+.chatbot-message {
+    align-self: flex-start;
+    background-color: #e0e0e0;
+}
+
+.chatbot-input {
+    display: flex;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-top: 2px solid #f1f1f1;
+}
+
+.chatbot-input input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 18px;
+    outline: none;
+}
+
+.chatbot-input input:focus {
+    border-color: #007bff;
+}
+
+.chatbot-input button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 18px;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.chatbot-input button:hover {
+    background-color: #0056b3;
+}
+
+/* Floating chatbot toggle button */
+.chatbot-toggle-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot-toggle-btn:hover {
+    background-color: #0056b3;
+}

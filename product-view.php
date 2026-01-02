@@ -8,9 +8,9 @@ include('includes/header.php');
 if (isset($_GET['productid'])) {
 
     $product_id = $_GET['productid'];
-    $product_data = getID('product', $product_id);
+    $product_data = getPID('product', $product_id);
     $product = mysqli_fetch_array($product_data);
-    if ($product) {
+    
         ?>
 
         <div class="py-3 bg-primary">
@@ -18,9 +18,6 @@ if (isset($_GET['productid'])) {
                 <h6 class="text-white">
                     <a class="text-white" href="index.php">
                         Home /
-                    </a>
-                    <a class="text-white" href="category.php">
-                        Danh Mục /
                     </a>
                     <?= $product['productName'] ?>
 
@@ -43,20 +40,14 @@ if (isset($_GET['productid'])) {
                         <h4 style="font-weight: bold; position: relative; ">
                             <?= $product['productName'] ?>
 
-                            <span class=" col float-end text-danger"
-                                style=" font-weight: normal; position: absolute; top: -10px; font-style: italic; font-size: 16px;">
-                                <?php if ($product['trending'] == 1) {
-                                    echo "Nổi bật";
-                                } ?>
-                            </span>
                         </h4>
-                        <h6 class=" text-danger mt-3" style="font-weight: bold; ">
+                        <h4 class=" text-danger mt-3" style="font-weight: bold; ">
 
                             <?= number_format($product['price'], 0, ',', '.') ?>
 
                             VNĐ
 
-                        </h6>
+                        </h4>
                         <div class="row">
                             <div class="col-md-4">
 
@@ -74,7 +65,7 @@ if (isset($_GET['productid'])) {
                                         hàng</i></button>
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-danger px-4 AddtoWishlist" value="<?= $product['id'] ?>"> <i
+                                <button href="textww.php" name="AddtoWishlist" class="btn btn-danger px-4 AddtoWishlist" value="<?= $product['id'] ?>"> <i
                                         class="fa fa-heart me-2"> Sản phẩm yêu
                                         thích</i></button>
                             </div>
@@ -92,17 +83,34 @@ if (isset($_GET['productid'])) {
         </div>
 
         <?php
-    } else {
-        ?>
-        <div class="card card-body text-center shadow" style=" height: 100vh;">
-            <h4 class="py-3 text-danger fs-1 fw-bold" >Sản phẩm không tồn tại!</h4>
-        </div>
-        <?php
-
-    }
 } else {
     echo "Bị lỗi rồi!";
 }
 
 
 include('includes/footer.php'); ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#likeBtn').click(function() {
+            var product_id = $(this).val();
+            $.ajax({
+                url: '', // Gửi yêu cầu đến cùng trang
+                type: 'POST',
+                data: {
+                    action: 'like',
+                    product_id: product_id
+                },
+                success: function(response) {
+                    if (response == "success") {
+                        alert('Đã thêm vào sản phẩm yêu thích!');
+                    } else if (response == "error") {
+                        alert('Có lỗi xảy ra, vui lòng thử lại!');
+                    } else {
+                        alert('Yêu cầu không hợp lệ!');
+                    }
+                }
+            });
+        });
+    });
+</script>

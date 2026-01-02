@@ -10,7 +10,7 @@ include('../middleware/adminMiddleware.php');
             <?php
             if (isset($_GET['id'])) {
                 $id = $_GET['id'];
-                $product = getByID("product", $id);
+                $product = getPID("product", $id);
 
                 if (mysqli_num_rows($product) > 0) {
 

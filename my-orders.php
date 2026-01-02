@@ -2,91 +2,65 @@
 // session_start();
 include('function/userfunctions.php');
 include('includes/header.php');
-
 include('authenticate.php');
-
-// include('function/handlecart.php') ?>
+?>
 
 <div class="py-3 bg-primary">
     <div class="container">
-        <h6 class="text-white ">
-            <a class="text-white" href="index.php">
-                Home /
-            </a> 
-            <a class="text-white" href="my-orders.php">
-                Đơn Hàng
-            </a>
+        <h6 class="text-white">
+            <a class="text-white" href="index.php">Home /</a> 
+            <a class="text-white" href="my-orders.php">Đơn Hàng</a>
         </h6>
     </div>
 </div>
 
 <div class="py-5">
     <div class="container">
-        <div class="card card-body shadow">
-            <div id="message"></div>
-            <div class="row">
-                <div class="col-md-12">
-                    <table class="table  table-hover ">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Mã đơn hàng</th>
-                                <th>Giá</th>
-                                <th>Ngày đặt</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody class="table-group-divider">
-                            <?php
-                            $orders = getOrders();
-
-                            if (mysqli_num_rows($orders) > 0) {
-                                foreach ($orders as $item) {
-                                    ?>
-                                    <tr>
-                                        <td>
-                                            <?= $item['id'] ?>
-                                        </td>
-                                        <td>
-                                            <?= $item['tracking_no'] ?>
-                                        </td>
-                                        <td>
-                                        <?= number_format($item['total_price'], 0, ',', '.') ?> VNĐ
-                                            <!-- <?= $item['total_price'] ?> -->
-                                        </td>
-                                        <td>
-                                            <?= date('H:i - d/m/Y', strtotime($item['created_at'])) ?>
-                                        </td>
-                                        <td>
-                                            <a href="view-order.php?t=<?= $item['tracking_no'] ?>" class="btn btn-primary">Xem
-                                                chi tiết</a>
-                                        </td>
-                                    </tr>
-                                    <?php
-                                }
-
-                            } else {
-                                ?>
-                                <tr>
-                                    <td>
-                                    <td colspan="5">Bạn chưa mua sản phẩm nào</td>
-                                    </td>
-                                </tr>
-                                <?php
-
-                            }
-
-                            ?>
-                        </tbody>
-                    </table>
-
+        <div class="row text-center">
+            <!-- Card for Quản lý đơn hàng -->
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Quản lý đơn hàng</h5>
+                        <p class="card-text">Xem và quản lý các đơn hàng của bạn.</p>
+                        <a href="my-orders2.php" class="btn btn-primary">Xem chi tiết</a>
+                    </div>
                 </div>
-
             </div>
-
+            <!-- Card for Đã hoàn thành -->
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Đã hoàn thành</h5>
+                        <p class="card-text">Xem các đơn hàng đã hoàn thành.</p>
+                        <a href="my-orders4.php" class="btn btn-success">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card for Đã hủy -->
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Đã hủy</h5>
+                        <p class="card-text">Xem các đơn hàng đã bị hủy.</p>
+                        <a href="my-orders5.php" class="btn btn-danger">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-
 <?php include('includes/footer.php'); ?>
+
+<style>
+    .card {
+        margin-bottom: 20px;
+    }
+    .card h5 {
+        font-weight: bold;
+    }
+    .card p {
+        color: #666;
+    }
+</style>
